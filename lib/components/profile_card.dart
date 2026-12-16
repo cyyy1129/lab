@@ -1,24 +1,43 @@
 import 'package:flutter/material.dart';
 
 class ProfileCard extends StatelessWidget {
-  const ProfileCard({super.key, required this.color});
+  const ProfileCard({
+    super.key,
+    required this.imagePath,
+    required this.title,
+    required this.color,
+    this.number = 0,
+  });
 
+  final String imagePath;
+  final String title;
   final Color color;
+  final int number;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: color,
+      width: 300,
       padding: const EdgeInsets.all(16),
+      color: color,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset('asset/images/aot.png', width: 300),
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Image.asset(imagePath, fit: BoxFit.cover),
+          ),
           const SizedBox(height: 10),
-          const Text('80%'),
-          const SizedBox(height: 10),
-          const Text('W Sanjay'),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text('$number', style: const TextStyle(color: Colors.black87)),
         ],
       ),
     );

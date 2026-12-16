@@ -97,9 +97,29 @@ class _TowaState extends State<Towa> {
                   spacing: 12,
                   runSpacing: 16,
                   children: [
-                    ProfileCard(color: Colors.yellowAccent),
-                    ProfileCard(color: Colors.purpleAccent),
-                    ProfileCard(color: Colors.yellowAccent),
+                   ProfileCard(
+                    imagePath: 'asset/images/aot.png',
+                    title: 'Come, let me pat ur head',
+                    color: Colors.yellowAccent,
+                    number: 1,
+                  ),
+                  ProfileCard(
+                    imagePath: 'asset/images/jojo.png',
+                    title: 'Yes or No?',
+                    color: Colors.purpleAccent,
+                    number: 2,
+                  ),
+                  ProfileCard(
+                    imagePath: 'asset/images/gintama1.jpg',
+                    title: 'What?!',
+                    color: Colors.orangeAccent,
+                    number: 3,
+                  ),
+                  ProfileCard(
+                    imagePath: 'asset/images/gintama2.jpg',
+                    title: 'Yeah, we r cooked',
+                    color: Colors.lightBlueAccent,
+                  ),
                   ],
                 ),
               ),
