@@ -1,29 +1,52 @@
 import 'package:flutter/material.dart';
+import 'components/profile_card.dart';
+import 'components/mood_selector.dart';
 
 void main() {
   runApp(const Towa());
 }
 
-class Towa extends StatelessWidget {
+class Towa extends StatefulWidget {
   const Towa({super.key});
 
-  // Declaring a function
-  void doSomething() {
-    //print("Bla bla");
+  @override
+  State<Towa> createState() => _TowaState();
+}
+
+class _TowaState extends State<Towa> {
+  bool isDarkMode = false;
+
+  void toggleTheme() {
+    setState(() {
+      isDarkMode = !isDarkMode;
+    });
   }
+
+  void doSomething() {}
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: Scaffold(
         appBar: AppBar(
           leading: IconButton(
             onPressed: doSomething,
             icon: const Icon(Icons.no_food),
-          ), 
+          ),
           backgroundColor: Colors.blue,
           title: const Text("Profile"),
-        ), 
+          actions: [
+            IconButton(
+              onPressed: toggleTheme,
+              tooltip: isDarkMode ? 'Switch to light mode' : 'Switch to dark mode',
+              icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            ),
+          ],
+        ),
         body: SingleChildScrollView(
           child: Column(
             children: [
@@ -34,19 +57,19 @@ class Towa extends StatelessWidget {
                   width: 200,
                   height: 200,
                   fit: BoxFit.cover,
-                ), 
-              ), 
+                ),
+              ),
               const SizedBox(height: 10),
               const Text(
                 "Kok Hao",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 50),
-              ), 
+              ),
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 6,
-                ), 
+                ),
                 decoration: BoxDecoration(
                   color: Colors.grey,
                   borderRadius: BorderRadius.circular(88.888),
@@ -61,86 +84,29 @@ class Towa extends StatelessWidget {
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
-                ), 
-              ), 
-              const SizedBox(height: 40),
-             Container(
+                ),
+              ),
+              const SizedBox(height: 20),
+              const MoodSelector(),
+              const SizedBox(height: 20),
+              Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Wrap(
+                child: const Wrap(
                   alignment: WrapAlignment.spaceEvenly,
                   spacing: 12,
                   runSpacing: 16,
-                    children: [
-                    // 1st cardd
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.yellowAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'asset/images/aot.png',
-                            width: 300,
-                          ), 
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
-                        ],
-                      ), 
-                    ), 
-                    
-                    // 2nd card
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.purpleAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'asset/images/aot.png',
-                            width: 300,
-                          ), 
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
-                        ],
-                      ), 
-                    ), 
-
-                    // 3rd card
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: Colors.yellowAccent,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'asset/images/aot.png',
-                            width: 300,
-                          ), 
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
-                        ],
-                      ), 
-                    ), 
+                  children: [
+                    ProfileCard(color: Colors.yellowAccent),
+                    ProfileCard(color: Colors.purpleAccent),
+                    ProfileCard(color: Colors.yellowAccent),
                   ],
-                ), 
-              ), 
-            ], // Column children
-          ), 
-        ), 
-      ), 
-    ); 
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+
+class MoodSelector extends StatefulWidget {
+  const MoodSelector({super.key});
+
+  @override
+  State<MoodSelector> createState() => _MoodSelectorState();
+}
+
+class _MoodSelectorState extends State<MoodSelector> {
+  String? selectedMood;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const Text('How are you feeling today?'),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: [
+            for (final mood in ['😊 Happy', '😐 Okay', '😴 Tired'])
+              ChoiceChip(
+                label: Text(mood),
+                selected: selectedMood == mood,
+                onSelected: (selected) {
+                  setState(() {
+                    selectedMood = selected ? mood : null;
+                  });
+                },
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
