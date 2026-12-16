@@ -18,8 +18,11 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
-          icon: const Icon(Icons.no_food),
+          icon: const Icon(Icons.menu),
+          tooltip: 'Menu',
+          onPressed: () {
+            debugPrint('Bla bla');
+          },
         ),
         backgroundColor: Colors.blue,
         title: const Text('Profile'),
