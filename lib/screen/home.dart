@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../components/mood_selector.dart';
-import '../components/profile_card.dart';
+import '../components/block.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -83,25 +83,25 @@ class HomePage extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 16,
                 children: [
-                  ProfileCard(
+                  Block(
                     imagePath: 'asset/images/aot.png',
                     title: 'Come, let me pat ur head',
                     color: Colors.yellowAccent,
                     number: 1,
                   ),
-                  ProfileCard(
+                  Block(
                     imagePath: 'asset/images/jojo.png',
                     title: 'Yes or No?',
                     color: Colors.purpleAccent,
                     number: 2,
                   ),
-                  ProfileCard(
+                  Block(
                     imagePath: 'asset/images/gintama1.jpg',
                     title: 'What?!',
                     color: Colors.orangeAccent,
                     number: 3,
                   ),
-                  ProfileCard(
+                  Block(
                     imagePath: 'asset/images/gintama2.jpg',
                     title: 'Yeah, we r cooked',
                     color: Colors.lightBlueAccent,

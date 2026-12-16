@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ProfileCard extends StatelessWidget {
-  const ProfileCard({
+class Block extends StatelessWidget {
+  const Block({
     super.key,
     required this.imagePath,
     required this.title,
