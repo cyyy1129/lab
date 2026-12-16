@@ -31,7 +31,23 @@ class _MoodSelectorState extends State<MoodSelector> {
                 },
               ),
           ],
-        ),
+               ), // Wrap ends here
+        const SizedBox(height: 12),
+
+        if (selectedMood == null)
+          Text(
+            'Tap a mood to select it',
+            style: Theme.of(context).textTheme.bodySmall,
+          )
+        else
+          TextButton(
+            onPressed: () {
+              setState(() {
+                selectedMood = null;
+              });
+            },
+            child: const Text('Clear selection'),
+          ),
       ],
     );
   }
