@@ -5,13 +5,15 @@ import '../components/block.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
-    super.key,
-    required this.isDarkMode,
-    required this.onToggleTheme,
-  });
+  super.key,
+  required this.isDarkMode,
+  required this.onToggleTheme,
+  required this.someBar,
+});
 
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
+  final Widget someBar;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,9 @@ class HomePage extends StatelessWidget {
             tooltip: isDarkMode
                 ? 'Switch to light mode'
                 : 'Switch to dark mode',
-            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
           ),
         ],
       ),
@@ -51,11 +55,17 @@ class HomePage extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
               'Kok Hao',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 50),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 50,
+              ),
             ),
             const SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 6,
+              ),
               decoration: BoxDecoration(
                 color: Colors.grey,
                 borderRadius: BorderRadius.circular(88.888),
@@ -112,6 +122,7 @@ class HomePage extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: someBar,
     );
   }
 }
